@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Public campus reference collections (readable by all students/guests)
+    match /buildings/{buildingId} {
+      allow read: if true;
+      allow write: if false; // Managed via admin/seed scripts
+    }
+
+    match /classrooms/{roomId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /facilities/{facilityId} {
+      allow read: if true;
+      allow update: if isSignedIn(); // Status updates from verified reports
+      allow create, delete: if false;
+    }
+
+    match /campus_nodes/{nodeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /campus_edges/{edgeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // User profile & accessibility preferences
+    match /users/{uid} {
+      allow read, create, update: if isOwner(uid);
+      allow delete: if false;
+    }
+
+    // Community accessibility issue reports
+    match /issues/{issueId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if false;
+    }
+
+    // Route comfort & accessibility feedback
+    match /route_feedback/{feedbackId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+    }
+  }
+}

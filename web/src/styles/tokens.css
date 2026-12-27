@@ -1,0 +1,80 @@
+/* AccessWay design tokens. Values are RGB triplets so Tailwind can apply opacity. */
+:root {
+  --aw-navy: 18 59 103; /* #123B67 */
+  --aw-navy-dark: 12 41 72;
+  --aw-navy-light: 29 82 138;
+  --aw-teal: 22 125 141; /* #167D8D */
+  --aw-teal-dark: 15 95 108;
+  --aw-teal-soft: 221 242 245;
+  --aw-bg: 234 243 249; /* #EAF3F9 */
+  --aw-surface: 255 255 255; /* #FFFFFF */
+  --aw-ink: 23 43 64; /* #172B40 */
+  --aw-muted: 74 98 122;
+  --aw-border: 203 217 230;
+  --aw-field: 107 130 153;
+  --aw-on-navy: 255 255 255;
+  --aw-on-teal: 255 255 255;
+  --aw-on-blocked: 255 255 255;
+
+  --aw-side: 12 41 72;
+  --aw-side-ink: 255 255 255;
+  --aw-side-muted: 190 208 226;
+
+  --aw-ok: 4 120 87;
+  --aw-ok-bg: 236 253 245;
+  --aw-caution: 180 83 9;
+  --aw-caution-bg: 255 251 235;
+  --aw-blocked: 185 28 28;
+  --aw-blocked-bg: 254 242 242;
+
+  --aw-font-scale: 1;
+}
+
+/* High-Contrast theme (WCAG AAA): applied app-wide because every color is a variable. */
+html[data-contrast='high'] {
+  --aw-navy: 255 214 0;
+  --aw-navy-dark: 0 0 0;
+  --aw-navy-light: 255 235 90;
+  --aw-teal: 0 229 255;
+  --aw-teal-dark: 120 240 255;
+  --aw-teal-soft: 26 26 26;
+  --aw-bg: 0 0 0;
+  --aw-surface: 18 18 18;
+  --aw-ink: 255 255 255;
+  --aw-muted: 226 232 240;
+  --aw-border: 255 255 255;
+  --aw-field: 255 255 255;
+  --aw-on-navy: 0 0 0;
+  --aw-on-teal: 0 0 0;
+  --aw-on-blocked: 0 0 0;
+
+  --aw-side: 0 0 0;
+  --aw-side-ink: 255 255 255;
+  --aw-side-muted: 226 232 240;
+
+  --aw-ok: 0 255 136;
+  --aw-ok-bg: 6 43 28;
+  --aw-caution: 255 214 0;
+  --aw-caution-bg: 45 36 0;
+  --aw-blocked: 255 82 82;
+  --aw-blocked-bg: 59 10 10;
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

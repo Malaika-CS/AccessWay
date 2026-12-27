@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-web/
+web-build/
+build/
+.expo/
+.expo-shared/
+
+# Environment files and secrets (templates such as .env.example ARE committed)
+.env
+.env.local
+.env.*.local
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+**/serviceAccount*.json
+**/*firebase-adminsdk*.json
+
+# Logs and caches
+*.log
+npm-debug.log*
+.cache/
+.eslintcache
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

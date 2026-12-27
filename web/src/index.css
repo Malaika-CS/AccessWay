@@ -1,0 +1,100 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: calc(16px * var(--aw-font-scale));
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: rgb(var(--aw-bg));
+    color: rgb(var(--aw-ink));
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: rgb(var(--aw-bg));
+    color: rgb(var(--aw-ink));
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+    color: rgb(var(--aw-navy));
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--aw-teal));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  html[data-contrast='high'] :focus-visible {
+    outline-color: #ffffff;
+    outline-width: 4px;
+  }
+  /* Map SVG items should show the same focus ring */
+  svg [tabindex]:focus-visible {
+    outline: none;
+  }
+  svg [tabindex]:focus-visible .focus-ring {
+    stroke: rgb(var(--aw-teal));
+    stroke-width: 5;
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-brand-surface border border-brand-border rounded-2xl shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-brand-navy text-brand-onnavy hover:bg-brand-navy-light;
+  }
+  .btn-teal {
+    @apply bg-brand-teal text-brand-onteal hover:bg-brand-teal-dark hover:text-brand-onteal;
+  }
+  .btn-secondary {
+    @apply bg-brand-surface text-brand-navy border border-brand-field hover:bg-brand-bg;
+  }
+  .btn-danger {
+    @apply bg-status-blocked text-status-onblocked hover:opacity-90;
+  }
+  .btn-sm {
+    @apply min-h-[40px] px-3 text-xs;
+  }
+  .field {
+    @apply w-full min-h-[44px] rounded-xl border border-brand-field bg-brand-surface px-3 py-2 text-sm text-brand-ink placeholder:text-brand-muted;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-status-blocked border-2;
+  }
+  .label {
+    @apply block text-sm font-semibold text-brand-ink mb-1.5;
+  }
+  .hint {
+    @apply text-xs text-brand-muted mt-1;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-full border border-brand-field bg-brand-surface text-sm font-medium text-brand-ink hover:bg-brand-bg transition-colors;
+  }
+  .chip[aria-pressed='true'], .chip[aria-selected='true'] {
+    @apply bg-brand-navy text-brand-onnavy border-brand-navy;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-bg text-brand-ink text-xs font-medium border border-brand-border;
+  }
+}
+
+.sr-only-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@keyframes aw-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.aw-pop { animation: aw-pop 180ms ease-out; }
+
+@keyframes aw-draw { to { stroke-dashoffset: 0; } }
+.route-line-anim { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: aw-draw 900ms ease-out forwards; }
+
+@media print { .no-print { display: none !important; } }
